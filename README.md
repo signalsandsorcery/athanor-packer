@@ -1,7 +1,7 @@
 # Athanor (`athanor-packer`) — Automated Song-to-`.sasplay` Packer
 
 <p align="center">
-  <img src="docs/images/athanor.png" alt="A reel-to-reel tape machine surrounding a glass furnace, with a waveform that splits into three paths and rejoins" width="540">
+  <img src="docs/images/athanor.png" alt="A drafting compass spans a synthesizer that transitions from a wireframe drawing to a finished instrument" width="100%">
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6AF2C5.svg)](LICENSE)
