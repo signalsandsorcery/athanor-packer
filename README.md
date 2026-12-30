@@ -1,8 +1,14 @@
 # Athanor (`athanor-packer`) — Automated Song-to-`.sasplay` Packer
 
+<p align="center">
+  <img src="docs/images/athanor.png" alt="A reel-to-reel tape machine surrounding a glass furnace, with a waveform that splits into three paths and rejoins" width="540">
+</p>
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-6AF2C5.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B%20Prebuilt%20Wheels-0C1016.svg)](pyproject.toml)
 [![Format: Runepact v3](https://img.shields.io/badge/Runepact-.sasplay%20v3-E0A958.svg)](https://github.com/signalsandsorcery/runepact-contract)
+
+Athanor is part of the [Signals & Sorcery](https://signalsandsorcery.com/) ecosystem for creating, sharing and playing interactive music.
 
 **Athanor (`athanor-packer`)** takes any finished stereo song (`.mp3`, `.wav`, `.flac`, `.ogg`, `.aiff`, `.m4a`), splits its structural sections on bar downbeats, extracts comprehensive MIR metadata, synthesizes musical transitions across the directed scene graph, and outputs a verified **[Runepact v3 (`.sasplay`)](https://github.com/signalsandsorcery/runepact-contract)** archive playable in **[Minstrel](https://github.com/signalsandsorcery/minstrel-audio-player)** — with **zero system dependencies** (no `brew install ffmpeg` or `apt install libsndfile1`).
 
