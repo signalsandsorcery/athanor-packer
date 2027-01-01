@@ -56,12 +56,10 @@ def preferred_onnx_providers() -> list[str]:
 
 
 def detect_sas_stem_splitter() -> tuple[str | None, str | None]:
-    """Locate native `sas-stem-splitter` (`demucs.cpp`) binary and ggml weights if present."""
-    import platform
-
+    """Locate native `sas-stem-splitter` (`demucs.cpp`) binary and ggml weights via env/PATH/XDG data dirs."""
     bin_env = os.environ.get("SAS_STEM_SPLITTER_BIN")
     model_env = os.environ.get("SAS_STEM_SPLITTER_MODEL_PATH")
-    arch = "arm64" if platform.machine().lower() in {"arm64", "aarch64"} else "x86_64"
+    data_home = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")) / "athanor-packer"
 
     bin_path: str | None = None
     if bin_env and Path(bin_env).is_file():
@@ -71,14 +69,14 @@ def detect_sas_stem_splitter() -> tuple[str | None, str | None]:
         if found:
             bin_path = found
         else:
-            local_cand = Path.home() / "sas-platform" / "sas-stem-splitter" / "dist" / f"sas-stem-splitter-{arch}" / "sas-stem-splitter"
+            local_cand = data_home / "bin" / "sas-stem-splitter"
             if local_cand.is_file():
                 bin_path = str(local_cand.resolve())
 
     model_path: str | None = None
     cand_dirs = [Path(model_env)] if model_env else [
-        Path.home() / "sas-platform" / "sas-stem-splitter" / "models" / "htdemucs",
-        Path.home() / "sas-platform" / "sas-stem-splitter" / "models" / "htdemucs_ft",
+        data_home / "models" / "htdemucs",
+        data_home / "models" / "htdemucs_ft",
     ]
     for d in cand_dirs:
         if d.is_dir() and (list(d.glob("*.bin")) or list(d.glob("*.ggml"))):
